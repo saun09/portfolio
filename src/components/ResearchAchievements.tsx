@@ -1,0 +1,200 @@
+import { FileText, Award, Trophy, Music, Heart, Code2 } from "lucide-react";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+
+const research = [
+  {
+    title: "Comparative Analysis of Deep Learning Models for Crop Disease Detection",
+    authors: "Saundarya Subramaniam, Shalini Majumdar, Shantanu Nadar, Kaustubh Kulkarni",
+    description:
+      "Conducted comparative evaluation of five deep learning models on a dataset of over 130,000 crop images. Demonstrated effectiveness of transfer learning, with custom CNN achieving 95.76% classification accuracy.",
+    links: {
+      arxiv: "#",
+      drive: "#",
+    },
+  },
+];
+
+const certifications = [
+  {
+    title: "Reinforcement Learning - NPTEL",
+    period: "July 2024 - October 2024",
+    icon: Code2,
+  },
+  {
+    title: "Introduction to Multi-Agent AI Systems - IUCEE",
+    period: "December 2024 - January 2025",
+    icon: Code2,
+  },
+];
+
+const achievements = [
+  {
+    title: "HackerRank Excellence",
+    description: "saundarya_s1 - Gold badges in Python and C",
+    icon: Trophy,
+  },
+  {
+    title: "LeetCode Problem Solver",
+    description: "saun09 - Solved 100+ problems with 50-Day Streak badge",
+    icon: Award,
+  },
+  {
+    title: "National Violin Scholarship",
+    description: "Awarded by the Ministry of Culture. Passed 4 classical music examinations.",
+    icon: Music,
+  },
+  {
+    title: "Community Service",
+    description: "Volunteer work using music therapy at old age homes and AnamPrem (supporting blind and deaf-mute children).",
+    icon: Heart,
+  },
+];
+
+const ResearchAchievements = () => {
+  return (
+    <section id="research" className="py-24 px-6 marble-bg">
+      <div className="container mx-auto max-w-7xl">
+        {/* Section Header */}
+        <div className="text-center mb-16 animate-fade-in-up">
+          <h2 className="text-5xl md:text-6xl font-playfair font-bold mb-4">
+            Hall III: Research & Achievements
+          </h2>
+          <p className="text-xl text-muted-foreground">
+            Scholarly contributions and accolades
+          </p>
+        </div>
+
+        {/* Research Papers */}
+        <div className="mb-16">
+          <h3 className="text-3xl font-playfair font-semibold mb-8 text-center">
+            Research Publications
+          </h3>
+          {research.map((paper, index) => (
+            <Card
+              key={paper.title}
+              className="museum-frame p-8 bg-card mb-8"
+              style={{ animationDelay: `${index * 0.1}s` }}
+            >
+              <div className="flex items-start gap-6">
+                <div className="p-4 rounded-full bg-accent/10">
+                  <FileText className="w-8 h-8 text-accent" />
+                </div>
+                <div className="flex-1">
+                  <h4 className="text-2xl font-playfair font-bold mb-2">
+                    {paper.title}
+                  </h4>
+                  <p className="text-sm text-muted-foreground mb-4 italic">
+                    {paper.authors}
+                  </p>
+                  <p className="text-muted-foreground mb-6">
+                    {paper.description}
+                  </p>
+                  <div className="flex gap-4">
+                    <Button variant="outline" size="sm" asChild>
+                      <a href={paper.links.arxiv} target="_blank" rel="noopener noreferrer">
+                        arXiv
+                      </a>
+                    </Button>
+                    <Button variant="outline" size="sm" asChild>
+                      <a href={paper.links.drive} target="_blank" rel="noopener noreferrer">
+                        Google Drive
+                      </a>
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </Card>
+          ))}
+        </div>
+
+        {/* Certifications */}
+        <div className="mb-16">
+          <h3 className="text-3xl font-playfair font-semibold mb-8 text-center">
+            Certifications
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {certifications.map((cert, index) => {
+              const Icon = cert.icon;
+              return (
+                <Card
+                  key={cert.title}
+                  className="museum-frame p-6 bg-card group"
+                  style={{ animationDelay: `${index * 0.1}s` }}
+                >
+                  <div className="flex items-center gap-4">
+                    <div className="p-3 rounded-full bg-accent/10 group-hover:bg-accent/20 transition-colors">
+                      <Icon className="w-6 h-6 text-accent" />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-lg">{cert.title}</h4>
+                      <p className="text-sm text-muted-foreground">{cert.period}</p>
+                    </div>
+                  </div>
+                </Card>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Achievements */}
+        <div>
+          <h3 className="text-3xl font-playfair font-semibold mb-8 text-center">
+            Achievements & Recognition
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {achievements.map((achievement, index) => {
+              const Icon = achievement.icon;
+              return (
+                <Card
+                  key={achievement.title}
+                  className="museum-frame p-6 bg-card group"
+                  style={{ animationDelay: `${index * 0.1}s` }}
+                >
+                  <div className="flex items-start gap-4">
+                    <div className="p-3 rounded-full bg-accent/10 group-hover:bg-accent/20 transition-colors flex-shrink-0">
+                      <Icon className="w-6 h-6 text-accent" />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-lg mb-2">{achievement.title}</h4>
+                      <p className="text-sm text-muted-foreground">{achievement.description}</p>
+                    </div>
+                  </div>
+                </Card>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Education */}
+        <div className="mt-16">
+          <h3 className="text-3xl font-playfair font-semibold mb-8 text-center">
+            Education
+          </h3>
+          <Card className="museum-frame p-8 bg-card max-w-4xl mx-auto">
+            <div className="text-center">
+              <h4 className="text-2xl font-playfair font-bold mb-2">
+                BTech in Computer Engineering
+              </h4>
+              <p className="text-accent mb-2">K.J. Somaiya College of Engineering</p>
+              <p className="text-muted-foreground mb-4">2023 - 2027</p>
+              <div className="flex justify-center gap-8 text-sm">
+                <div>
+                  <p className="font-semibold">Main Program</p>
+                  <p className="text-accent">CGPA: 9.5/10</p>
+                </div>
+                <div className="h-12 w-px bg-border" />
+                <div>
+                  <p className="font-semibold">Honors Program</p>
+                  <p className="text-accent">CGPA: 10/10</p>
+                </div>
+              </div>
+            </div>
+          </Card>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default ResearchAchievements;
