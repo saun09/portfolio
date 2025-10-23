@@ -6,38 +6,47 @@ import { Card } from "@/components/ui/card";
 import marbleTexture from "@/assets/marble-texture.jpg";
 import { motion } from "framer-motion";
 import { fadeInUp } from "@/lib/animations";
+import { useState } from "react";
 
 const socialLinks = [
-  {
-    name: "GitHub",
-    icon: Github,
-    url: "https://github.com/saundarya",
-    handle: "@saundarya",
-  },
-  {
-    name: "LinkedIn",
-    icon: Linkedin,
-    url: "https://linkedin.com/in/saundarya-subramaniam",
-    handle: "Saundarya Subramaniam",
-  },
-  {
-    name: "Medium",
-    icon: FileText,
-    url: "https://medium.com/@saundarya",
-    handle: "@saundarya",
-  },
-  {
-    name: "LeetCode",
-    icon: Code,
-    url: "https://leetcode.com/saun09",
-    handle: "saun09",
-  },
+  { name: "GitHub", icon: Github, url: "https://github.com/saun09", handle: "saun09" },
+  { name: "LinkedIn", icon: Linkedin, url: "https://linkedin.com/in/saundarya-subramaniam", handle: "Saundarya Subramaniam" },
+  { name: "Medium", icon: FileText, url: "https://medium.com/@saundaryasubramaniam", handle: "Saundarya Subramaniam" },
+  { name: "LeetCode", icon: Code, url: "https://leetcode.com/saun09", handle: "saun09" },
 ];
 
 const ContactChamber = () => {
-  const handleSubmit = (e: React.FormEvent) => {
+  const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // Handle form submission
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    setLoading(true);
+
+    try {
+      const response = await fetch("https://formspree.io/f/mkgqdwln", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: formData,
+      });
+
+      if (response.ok) {
+        setSuccess(true);
+        form.reset();
+        setTimeout(() => setSuccess(false), 5000);
+      } else {
+        const data = await response.json();
+        console.error("Formspree error:", data);
+        alert("Failed to send message. Please try again.");
+      }
+    } catch (err) {
+      console.error("Unexpected error:", err);
+      alert("Failed to send message. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -54,7 +63,7 @@ const ContactChamber = () => {
 
       <div className="container mx-auto max-w-6xl relative z-10">
         {/* Section Header */}
-        <motion.div 
+        <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.3 }}
@@ -81,50 +90,26 @@ const ContactChamber = () => {
               <h3 className="text-2xl font-playfair font-bold mb-6">Send a Message</h3>
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
-                  <label htmlFor="name" className="block text-sm font-medium mb-2">
-                    Name
-                  </label>
-                  <Input
-                    id="name"
-                    placeholder="Your name"
-                    className="bg-background/50"
-                    required
-                  />
+                  <label htmlFor="name" className="block text-sm font-medium mb-2">Name</label>
+                  <Input id="name" name="name" placeholder="Your name" className="bg-background/50" required />
                 </div>
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium mb-2">
-                    Email
-                  </label>
-                  <Input
-                    id="email"
-                    type="email"
-                    placeholder="your.email@example.com"
-                    className="bg-background/50"
-                    required
-                  />
+                  <label htmlFor="email" className="block text-sm font-medium mb-2">Email</label>
+                  <Input id="email" name="email" type="email" placeholder="your.email@example.com" className="bg-background/50" required />
                 </div>
                 <div>
-                  <label htmlFor="message" className="block text-sm font-medium mb-2">
-                    Message
-                  </label>
-                  <Textarea
-                    id="message"
-                    placeholder="Your message..."
-                    rows={6}
-                    className="bg-background/50"
-                    required
-                  />
+                  <label htmlFor="message" className="block text-sm font-medium mb-2">Message</label>
+                  <Textarea id="message" name="message" placeholder="Your message..." rows={6} className="bg-background/50" required />
                 </div>
+
                 <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                  <Button
-                    type="submit"
-                    className="w-full bg-accent hover:bg-accent/90 text-accent-foreground"
-                    size="lg"
-                  >
+                  <Button type="submit" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground" size="lg" disabled={loading}>
                     <Mail className="w-4 h-4 mr-2" />
-                    Send Message
+                    {loading ? "Sending..." : "Send Message"}
                   </Button>
                 </motion.div>
+
+                {success && <p className="text-green-500 mt-2 text-center">Message sent successfully!</p>}
               </form>
             </Card>
           </motion.div>
@@ -142,13 +127,13 @@ const ContactChamber = () => {
               <h3 className="text-2xl font-playfair font-bold mb-6">Direct Contact</h3>
               <div className="space-y-4">
                 <a
-                  href="mailto:saundarya.subramaniam@example.com"
+                  href="mailto:saundaryasubramaniam@gmail.com"
                   className="flex items-center gap-3 text-muted-foreground hover:text-accent transition-colors group"
                 >
                   <div className="p-2 rounded-full bg-accent/10 group-hover:bg-accent/20 transition-colors">
                     <Mail className="w-5 h-5 text-accent" />
                   </div>
-                  <span>saundarya.subramaniam@somaiya.edu</span>
+                  <span>saundaryasubramaniam@gmail.com</span>
                 </a>
               </div>
             </Card>
@@ -196,7 +181,7 @@ const ContactChamber = () => {
         <div className="mt-16 text-center">
           <div className="inline-block p-8 bg-card/80 backdrop-blur-sm rounded-lg border-2 border-accent/20">
             <p className="text-sm text-muted-foreground font-playfair italic">
-              © 2025 Saundarya Subramaniam — The Art of Intelligence
+              Thank you for visiting my Gallery of Intellect. Let's create something timeless together!
             </p>
           </div>
         </div>

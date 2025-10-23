@@ -11,8 +11,8 @@ const research = [
     description:
       "Conducted comparative evaluation of five deep learning models on a dataset of over 130,000 crop images. Demonstrated effectiveness of transfer learning, with custom CNN achieving 95.76% classification accuracy.",
     links: {
-      arxiv: "#",
-      drive: "#",
+      arxiv: "https://arxiv.org/abs/2506.20323",
+      
     },
   },
 ];
@@ -21,11 +21,13 @@ const certifications = [
   {
     title: "Reinforcement Learning - NPTEL",
     period: "July 2024 - October 2024",
+    link: "https://drive.google.com/file/d/1t7ay6Yw1zG_mcOyYsWjn2bZ0oAG1blad/view",
     icon: Code2,
   },
   {
     title: "Introduction to Multi-Agent AI Systems - IUCEE",
     period: "December 2024 - January 2025",
+    link: "https://drive.google.com/file/d/1vCktHBB3qXiUIkxi87cblGX_aj10UGc5/view",
     icon: Code2,
   },
 ];
@@ -123,11 +125,11 @@ const ResearchAchievements = () => {
                           </Button>
                         </motion.div>
                         <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                          <Button variant="outline" size="sm" asChild>
+                        {/*   <Button variant="outline" size="sm" asChild>
                             <a href={paper.links.drive} target="_blank" rel="noopener noreferrer">
                               Google Drive
                             </a>
-                          </Button>
+                          </Button> */}
                         </motion.div>
                       </div>
                     </div>
@@ -138,52 +140,65 @@ const ResearchAchievements = () => {
           ))}
         </div>
 
-        {/* Certifications */}
-        <div className="mb-16">
-          <motion.h3 
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="text-3xl font-playfair font-semibold mb-8 text-center"
-          >
-            Certifications
-          </motion.h3>
-          <motion.div 
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="grid grid-cols-1 md:grid-cols-2 gap-6"
-          >
-            {certifications.map((cert, index) => {
-              const Icon = cert.icon;
-              return (
-                <motion.div
-                  key={cert.title}
-                  variants={fadeInUp}
-                >
-                  <motion.div whileHover={{ scale: 1.03 }}>
-                    <Card className="museum-frame p-6 bg-card group h-full">
-                      <div className="flex items-center gap-4">
-                        <motion.div 
-                          whileHover={{ rotate: 360 }}
-                          transition={{ duration: 0.5 }}
-                          className="p-3 rounded-full bg-accent/10 group-hover:bg-accent/20 transition-colors"
-                        >
-                          <Icon className="w-6 h-6 text-accent" />
-                        </motion.div>
-                        <div>
-                          <h4 className="font-semibold text-lg">{cert.title}</h4>
-                          <p className="text-sm text-muted-foreground">{cert.period}</p>
-                        </div>
-                      </div>
-                    </Card>
+       {/* Certifications */}
+<div className="mb-16">
+  <motion.h3 
+    initial={{ opacity: 0, x: 50 }}
+    whileInView={{ opacity: 1, x: 0 }}
+    viewport={{ once: true }}
+    className="text-3xl font-playfair font-semibold mb-8 text-center"
+  >
+    Certifications
+  </motion.h3>
+  <motion.div 
+    variants={staggerContainer}
+    initial="hidden"
+    whileInView="visible"
+    viewport={{ once: true }}
+    className="grid grid-cols-1 md:grid-cols-2 gap-6"
+  >
+    {certifications.map((cert, index) => {
+      const Icon = cert.icon;
+      return (
+        <motion.div
+          key={cert.title}
+          variants={fadeInUp}
+        >
+          <motion.div whileHover={{ scale: 1.03 }}>
+            <Card className="museum-frame p-6 bg-card group h-full">
+              <div className="flex flex-col gap-4">
+                <div className="flex items-center gap-4">
+                  <motion.div 
+                    whileHover={{ rotate: 360 }}
+                    transition={{ duration: 0.5 }}
+                    className="p-3 rounded-full bg-accent/10 group-hover:bg-accent/20 transition-colors"
+                  >
+                    <Icon className="w-6 h-6 text-accent" />
                   </motion.div>
-                </motion.div>
-              );
-            })}
+                  <div>
+                    <h4 className="font-semibold text-lg">{cert.title}</h4>
+                    <p className="text-sm text-muted-foreground">{cert.period}</p>
+                  </div>
+                </div>
+                
+                {/* Button for link */}
+                {cert.link && (
+                  <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                    <Button variant="outline" size="sm" asChild>
+                      <a href={cert.link} target="_blank" rel="noopener noreferrer">
+                        View Certificate
+                      </a>
+                    </Button>
+                  </motion.div>
+                )}
+              </div>
+            </Card>
           </motion.div>
-        </div>
+        </motion.div>
+      );
+    })}
+  </motion.div>
+</div>
 
         {/* Achievements */}
         <div>
@@ -233,7 +248,7 @@ const ResearchAchievements = () => {
                 </div>
                 <div className="h-12 w-px bg-border" />
                 <div>
-                  <p className="font-semibold">Honors Program</p>
+                  <p className="font-semibold">Honors - Software and Mobile Application Development</p>
                   <p className="text-accent">CGPA: 10/10</p>
                 </div>
               </div>

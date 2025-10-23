@@ -38,7 +38,7 @@ const GrandEntrance = () => {
       {/* Content */}
       <div className="relative z-10 text-center px-6 max-w-5xl mx-auto">
         {/* Floating Preview Image */}
-        <motion.div 
+      {/*   <motion.div 
           variants={scaleIn}
           initial="hidden"
           animate="visible"
@@ -54,16 +54,16 @@ const GrandEntrance = () => {
               ease: "easeInOut"
             }}
             whileHover={{ scale: 1.1, rotateY: 10 }}
-            className="museum-frame p-4 bg-card rounded-lg cursor-pointer"
+            className="museum-frame p-4 bg-card rounded-lg cursor-pointer mt-20"
             style={{ transformStyle: "preserve-3d" }}
           >
             <img
               src={aiArt}
               alt="AI Art Preview"
-              className="w-64 h-64 object-cover rounded"
+              className="w-24 h-64 object-cover rounded mt-5"
             />
           </motion.div>
-        </motion.div>
+        </motion.div> */}
 
         {/* Title */}
         <motion.h1 

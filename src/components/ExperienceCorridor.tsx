@@ -91,9 +91,7 @@ const ExperienceCorridor = () => {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.2, duration: 0.8 }}
-                className={`relative ${
-                  index % 2 === 0 ? "md:pr-1/2" : "md:pl-1/2 md:text-right"
-                }`}
+                className={`relative md:w-1/2 ${index % 2 === 0 ? "md:ml-0 md:mr-auto" : "md:ml-auto md:mr-0 md:text-right"}`}
               >
                 <motion.div
                   whileHover={{ scale: 1.05 }}
@@ -160,7 +158,7 @@ const ExperienceCorridor = () => {
                   whileInView={{ scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.2 + 0.5, type: "spring" }}
-                  className="hidden md:block absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-accent rounded-full border-4 border-background shadow-lg" 
+                  className={`hidden md:block absolute top-1/2 ${index % 2 === 0 ? "right-0 -translate-x-1/2" : "left-0 translate-x-1/2"} transform -translate-y-1/2 w-4 h-4 bg-accent rounded-full border-4 border-background shadow-lg`} 
                 />
               </motion.div>
             ))}

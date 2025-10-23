@@ -13,8 +13,8 @@ const projects = [
       "Built mobile + web app using Flutter, Flask, TensorFlow for real-time disease detection. Used InceptionV3 (transfer learning) integrated with environmental data and treatment advice.",
     tech: ["Flutter", "Flask", "TensorFlow", "InceptionV3"],
     links: {
-      github: "#",
-      demo: "#",
+      github: "https://github.com/saun09/Crop-Disease-and-Prediction-Managment-System",
+      //demo: "#",
     },
   },
   {
@@ -24,7 +24,7 @@ const projects = [
       "Created an interactive, full-stack quiz web app using PHP, MySQL, JavaScript, and Bootstrap 5. Features user registration, quiz creation, attempt tracking, instant scoring, and profile management with secure session handling.",
     tech: ["PHP", "MySQL", "JavaScript", "Bootstrap 5"],
     links: {
-      github: "#",
+      github: "https://github.com/saun09/Quizzilla",
       demo: "#",
     },
   },
@@ -35,8 +35,8 @@ const projects = [
       "Simulated biased user feedback in bandits (E-Greedy, Thompson Sampling); measured regret and fairness. Visualized performance using Streamlit, Pandas, and Matplotlib.",
     tech: ["Python", "Streamlit", "Pandas", "Matplotlib"],
     links: {
-      github: "#",
-      demo: "#",
+      github: "https://github.com/saun09/A-Bandit-Simulator-with-Biased-Human-Feedback",
+      demo: "https://saun09-a-bandit-simulator-with-biased-human-feedback.streamlit.app/",
     },
   },
   {
@@ -46,8 +46,8 @@ const projects = [
       "Python (Flask, FastAPI) + React web app to clean and cluster 30,000+ rows of Excel data per run using cosine similarity and fuzzy matching. Integrated Prophet and scikit-learn for forecasting.",
     tech: ["Flask", "FastAPI", "React", "Prophet", "scikit-learn"],
     links: {
-      github: "#",
-      demo: "#",
+      github: "https://github.com/saun09/clean-excel",
+      demo: "https://clean-excel.vercel.app/",
     },
   },
 ];
@@ -78,7 +78,7 @@ const ProjectsWing = () => {
             Hall II: Projects Wing
           </h2>
           <p className="text-xl text-muted-foreground">
-            Innovative solutions displayed as digital exhibits
+            My projects
           </p>
         </motion.div>
 

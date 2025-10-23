@@ -1,0 +1,16 @@
+{/* Proficiency Meter */}
+                  <div className="space-y-2">
+                    <div className="flex justify-between text-sm">
+                      <span className="text-muted-foreground">Proficiency</span>
+                     // <span className="text-accent font-semibold">{skill.proficiency}%</span>
+                    </div>
+                    <div className="h-2 bg-muted rounded-full overflow-hidden">
+                      <motion.div
+                        initial={{ width: 0 }}
+                        whileInView={{ width: `${skill.proficiency}%` }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 1.5, delay: index * 0.1, ease: "easeOut" }}
+                        className="h-full bg-gradient-to-r from-accent to-accent/70"
+                      />
+                    </div>
+                  </div>

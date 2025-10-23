@@ -8,37 +8,37 @@ const skills = [
     category: "Languages",
     icon: Code,
     items: ["Python", "Java", "C", "JavaScript", "C++", "Swift", "HTML/CSS"],
-    proficiency: 95,
+   // proficiency: 95,
   },
   {
     category: "Machine Learning",
     icon: Brain,
     items: ["TensorFlow", "PyTorch", "Scikit-learn", "Keras", "OpenCV", "OpenAI Gym", "CUDA"],
-    proficiency: 90,
+   // proficiency: 90,
   },
   {
     category: "Cloud & Deployment",
     icon: Cloud,
     items: ["Google Cloud Platform", "Vercel", "Render", "Streamlit", "Docker"],
-    proficiency: 85,
+   // proficiency: 85,
   },
   {
     category: "Databases",
     icon: Database,
     items: ["MySQL", "PostgreSQL", "MongoDB", "Redis"],
-    proficiency: 88,
+   // proficiency: 88,
   },
   {
     category: "Frontend",
     icon: Palette,
     items: ["React.js", "Bootstrap", "PHP", "Plotly"],
-    proficiency: 92,
+    //proficiency: 92,
   },
   {
     category: "Tools & Frameworks",
     icon: Wrench,
     items: ["FastAPI", "Flask", "LangChain", "LangGraph", "Git", "Postman", "REST APIs"],
-    proficiency: 90,
+   // proficiency: 90,
   },
 ];
 
@@ -109,22 +109,7 @@ const SkillsGallery = () => {
                     ))}
                   </div>
 
-                  {/* Proficiency Meter */}
-                  <div className="space-y-2">
-                    <div className="flex justify-between text-sm">
-                      <span className="text-muted-foreground">Proficiency</span>
-                      <span className="text-accent font-semibold">{skill.proficiency}%</span>
-                    </div>
-                    <div className="h-2 bg-muted rounded-full overflow-hidden">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        whileInView={{ width: `${skill.proficiency}%` }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 1.5, delay: index * 0.1, ease: "easeOut" }}
-                        className="h-full bg-gradient-to-r from-accent to-accent/70"
-                      />
-                    </div>
-                  </div>
+                  
                 </Card>
               </motion.div>
             );
