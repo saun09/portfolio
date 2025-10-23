@@ -1,5 +1,7 @@
 import { Briefcase, Calendar } from "lucide-react";
 import { Card } from "@/components/ui/card";
+import { motion } from "framer-motion";
+import { fadeInUp, staggerContainer } from "@/lib/animations";
 
 const experiences = [
   {
@@ -54,77 +56,113 @@ const ExperienceCorridor = () => {
     <section id="experience" className="py-24 px-6 skylight-effect">
       <div className="container mx-auto max-w-6xl">
         {/* Section Header */}
-        <div className="text-center mb-16 animate-fade-in-up">
+        <motion.div 
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={fadeInUp}
+          className="text-center mb-16"
+        >
           <h2 className="text-5xl md:text-6xl font-playfair font-bold mb-4">
             Hall IV: Experience Corridor
           </h2>
           <p className="text-xl text-muted-foreground">
             A journey through professional achievements
           </p>
-        </div>
+        </motion.div>
 
         {/* Timeline */}
         <div className="relative">
           {/* Center Line */}
-          <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-gradient-to-b from-accent via-accent to-transparent hidden md:block" />
+          <motion.div 
+            initial={{ scaleY: 0 }}
+            whileInView={{ scaleY: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.5, ease: "easeInOut" }}
+            className="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-gradient-to-b from-accent via-accent to-transparent hidden md:block origin-top" 
+          />
 
           {/* Experience Cards */}
           <div className="space-y-12">
             {experiences.map((exp, index) => (
-              <div
+              <motion.div
                 key={exp.company}
-                className={`relative animate-fade-in-up ${
+                initial={{ opacity: 0, x: index % 2 === 0 ? -100 : 100 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.2, duration: 0.8 }}
+                className={`relative ${
                   index % 2 === 0 ? "md:pr-1/2" : "md:pl-1/2 md:text-right"
                 }`}
-                style={{ animationDelay: `${index * 0.15}s` }}
               >
-                <Card
-                  className={`museum-frame p-8 bg-gradient-to-br ${exp.color} backdrop-blur-sm group hover:scale-105 transition-transform`}
+                <motion.div
+                  whileHover={{ scale: 1.05 }}
+                  transition={{ duration: 0.3 }}
                 >
-                  {/* Company Badge */}
-                  <div
-                    className={`inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/20 mb-4 ${
-                      index % 2 === 0 ? "" : "md:ml-auto"
-                    }`}
+                  <Card
+                    className={`museum-frame p-8 bg-gradient-to-br ${exp.color} backdrop-blur-sm group`}
                   >
-                    <Briefcase className="w-4 h-4 text-accent" />
-                    <span className="font-semibold text-sm">{exp.company}</span>
-                  </div>
+                    {/* Company Badge */}
+                    <div
+                      className={`inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/20 mb-4 ${
+                        index % 2 === 0 ? "" : "md:ml-auto"
+                      }`}
+                    >
+                      <Briefcase className="w-4 h-4 text-accent" />
+                      <span className="font-semibold text-sm">{exp.company}</span>
+                    </div>
 
-                  {/* Role */}
-                  <h3 className="text-2xl font-playfair font-bold mb-2 group-hover:text-accent transition-colors">
-                    {exp.role}
-                  </h3>
+                    {/* Role */}
+                    <motion.h3 
+                      whileHover={{ x: index % 2 === 0 ? 10 : -10 }}
+                      className="text-2xl font-playfair font-bold mb-2 group-hover:text-accent transition-colors"
+                    >
+                      {exp.role}
+                    </motion.h3>
 
-                  {/* Period */}
-                  <div className={`flex items-center gap-2 mb-4 text-muted-foreground ${
-                    index % 2 === 0 ? "" : "md:justify-end"
-                  }`}>
-                    <Calendar className="w-4 h-4" />
-                    <span className="text-sm">{exp.period}</span>
-                  </div>
+                    {/* Period */}
+                    <div className={`flex items-center gap-2 mb-4 text-muted-foreground ${
+                      index % 2 === 0 ? "" : "md:justify-end"
+                    }`}>
+                      <Calendar className="w-4 h-4" />
+                      <span className="text-sm">{exp.period}</span>
+                    </div>
 
-                  {/* Description */}
-                  <p className="text-foreground mb-4 leading-relaxed">
-                    {exp.description}
-                  </p>
+                    {/* Description */}
+                    <p className="text-foreground mb-4 leading-relaxed">
+                      {exp.description}
+                    </p>
 
-                  {/* Achievements */}
-                  <ul className={`space-y-2 text-sm text-muted-foreground ${
-                    index % 2 === 0 ? "" : "md:text-right"
-                  }`}>
-                    {exp.achievements.map((achievement, i) => (
-                      <li key={i} className="flex items-start gap-2">
-                        <span className="text-accent mt-1">•</span>
-                        <span>{achievement}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </Card>
+                    {/* Achievements */}
+                    <ul className={`space-y-2 text-sm text-muted-foreground ${
+                      index % 2 === 0 ? "" : "md:text-right"
+                    }`}>
+                      {exp.achievements.map((achievement, i) => (
+                        <motion.li 
+                          key={i} 
+                          initial={{ opacity: 0, x: index % 2 === 0 ? -20 : 20 }}
+                          whileInView={{ opacity: 1, x: 0 }}
+                          viewport={{ once: true }}
+                          transition={{ delay: index * 0.2 + i * 0.1 }}
+                          className="flex items-start gap-2"
+                        >
+                          <span className="text-accent mt-1">•</span>
+                          <span>{achievement}</span>
+                        </motion.li>
+                      ))}
+                    </ul>
+                  </Card>
+                </motion.div>
 
                 {/* Timeline Dot */}
-                <div className="hidden md:block absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-accent rounded-full border-4 border-background shadow-lg" />
-              </div>
+                <motion.div 
+                  initial={{ scale: 0 }}
+                  whileInView={{ scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.2 + 0.5, type: "spring" }}
+                  className="hidden md:block absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-accent rounded-full border-4 border-background shadow-lg" 
+                />
+              </motion.div>
             ))}
           </div>
         </div>

@@ -2,6 +2,8 @@ import { ExternalLink, Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import marbleTexture from "@/assets/marble-texture.jpg";
+import { motion } from "framer-motion";
+import { fadeInUp, staggerContainer } from "@/lib/animations";
 
 const projects = [
   {
@@ -65,79 +67,114 @@ const ProjectsWing = () => {
       
       <div className="container mx-auto max-w-7xl relative z-10">
         {/* Section Header */}
-        <div className="text-center mb-16 animate-fade-in-up">
+        <motion.div 
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={fadeInUp}
+          className="text-center mb-16"
+        >
           <h2 className="text-5xl md:text-6xl font-playfair font-bold mb-4">
             Hall II: Projects Wing
           </h2>
           <p className="text-xl text-muted-foreground">
             Innovative solutions displayed as digital exhibits
           </p>
-        </div>
+        </motion.div>
 
         {/* Projects Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <motion.div 
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.1 }}
+          className="grid grid-cols-1 lg:grid-cols-2 gap-8"
+        >
           {projects.map((project, index) => (
-            <Card
+            <motion.div
               key={project.title}
-              className="museum-frame p-8 bg-card/95 backdrop-blur-sm group"
-              style={{ animationDelay: `${index * 0.15}s` }}
+              variants={fadeInUp}
             >
-              {/* Pedestal Effect */}
-              <div className="mb-6 h-2 bg-gradient-to-r from-transparent via-accent to-transparent" />
+              <motion.div
+                whileHover={{ 
+                  y: -10, 
+                  boxShadow: "0 20px 60px -20px hsl(var(--accent) / 0.5)"
+                }}
+                transition={{ duration: 0.3 }}
+              >
+                <Card className="museum-frame p-8 bg-card/95 backdrop-blur-sm group h-full">
+                  {/* Pedestal Effect */}
+                  <motion.div 
+                    initial={{ scaleX: 0 }}
+                    whileInView={{ scaleX: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.8, delay: index * 0.1 }}
+                    className="mb-6 h-2 bg-gradient-to-r from-transparent via-accent to-transparent" 
+                  />
 
-              {/* Title */}
-              <h3 className="text-3xl font-playfair font-bold mb-2 group-hover:text-accent transition-colors">
-                {project.title}
-              </h3>
-              
-              <p className="text-accent text-sm uppercase tracking-wider mb-4">
-                {project.subtitle}
-              </p>
-
-              {/* Description */}
-              <p className="text-muted-foreground mb-6 leading-relaxed">
-                {project.description}
-              </p>
-
-              {/* Tech Stack */}
-              <div className="flex flex-wrap gap-2 mb-6">
-                {project.tech.map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-3 py-1 bg-accent/10 border border-accent/20 rounded text-sm font-medium"
+                  {/* Title */}
+                  <motion.h3 
+                    whileHover={{ x: 10 }}
+                    className="text-3xl font-playfair font-bold mb-2 group-hover:text-accent transition-colors"
                   >
-                    {tech}
-                  </span>
-                ))}
-              </div>
+                    {project.title}
+                  </motion.h3>
+                  
+                  <p className="text-accent text-sm uppercase tracking-wider mb-4">
+                    {project.subtitle}
+                  </p>
 
-              {/* Links */}
-              <div className="flex gap-4">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="group/btn"
-                  asChild
-                >
-                  <a href={project.links.github} target="_blank" rel="noopener noreferrer">
-                    <Github className="w-4 h-4 mr-2 group-hover/btn:rotate-12 transition-transform" />
-                    View Code
-                  </a>
-                </Button>
-                <Button
-                  size="sm"
-                  className="bg-accent hover:bg-accent/90 group/btn"
-                  asChild
-                >
-                  <a href={project.links.demo} target="_blank" rel="noopener noreferrer">
-                    View Exhibit
-                    <ExternalLink className="w-4 h-4 ml-2 group-hover/btn:translate-x-1 transition-transform" />
-                  </a>
-                </Button>
-              </div>
-            </Card>
+                  {/* Description */}
+                  <p className="text-muted-foreground mb-6 leading-relaxed">
+                    {project.description}
+                  </p>
+
+                  {/* Tech Stack */}
+                  <div className="flex flex-wrap gap-2 mb-6">
+                    {project.tech.map((tech) => (
+                      <motion.span
+                        key={tech}
+                        whileHover={{ scale: 1.1, y: -2 }}
+                        className="px-3 py-1 bg-accent/10 border border-accent/20 rounded text-sm font-medium cursor-default"
+                      >
+                        {tech}
+                      </motion.span>
+                    ))}
+                  </div>
+
+                  {/* Links */}
+                  <div className="flex gap-4">
+                    <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="group/btn"
+                        asChild
+                      >
+                        <a href={project.links.github} target="_blank" rel="noopener noreferrer">
+                          <Github className="w-4 h-4 mr-2 group-hover/btn:rotate-12 transition-transform" />
+                          View Code
+                        </a>
+                      </Button>
+                    </motion.div>
+                    <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                      <Button
+                        size="sm"
+                        className="bg-accent hover:bg-accent/90 group/btn"
+                        asChild
+                      >
+                        <a href={project.links.demo} target="_blank" rel="noopener noreferrer">
+                          View Exhibit
+                          <ExternalLink className="w-4 h-4 ml-2 group-hover/btn:translate-x-1 transition-transform" />
+                        </a>
+                      </Button>
+                    </motion.div>
+                  </div>
+                </Card>
+              </motion.div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

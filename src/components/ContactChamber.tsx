@@ -4,6 +4,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card } from "@/components/ui/card";
 import marbleTexture from "@/assets/marble-texture.jpg";
+import { motion } from "framer-motion";
+import { fadeInUp } from "@/lib/animations";
 
 const socialLinks = [
   {
@@ -52,68 +54,89 @@ const ContactChamber = () => {
 
       <div className="container mx-auto max-w-6xl relative z-10">
         {/* Section Header */}
-        <div className="text-center mb-16 animate-fade-in-up">
+        <motion.div 
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={fadeInUp}
+          className="text-center mb-16"
+        >
           <h2 className="text-5xl md:text-6xl font-playfair font-bold mb-4">
             Final Chamber: Contact
           </h2>
           <p className="text-xl text-muted-foreground">
             Let's Build Something Timeless
           </p>
-        </div>
+        </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Contact Form */}
-          <Card className="museum-frame p-8 bg-card/95 backdrop-blur-sm animate-fade-in-up">
-            <h3 className="text-2xl font-playfair font-bold mb-6">Send a Message</h3>
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div>
-                <label htmlFor="name" className="block text-sm font-medium mb-2">
-                  Name
-                </label>
-                <Input
-                  id="name"
-                  placeholder="Your name"
-                  className="bg-background/50"
-                  required
-                />
-              </div>
-              <div>
-                <label htmlFor="email" className="block text-sm font-medium mb-2">
-                  Email
-                </label>
-                <Input
-                  id="email"
-                  type="email"
-                  placeholder="your.email@example.com"
-                  className="bg-background/50"
-                  required
-                />
-              </div>
-              <div>
-                <label htmlFor="message" className="block text-sm font-medium mb-2">
-                  Message
-                </label>
-                <Textarea
-                  id="message"
-                  placeholder="Your message..."
-                  rows={6}
-                  className="bg-background/50"
-                  required
-                />
-              </div>
-              <Button
-                type="submit"
-                className="w-full bg-accent hover:bg-accent/90 text-accent-foreground"
-                size="lg"
-              >
-                <Mail className="w-4 h-4 mr-2" />
-                Send Message
-              </Button>
-            </form>
-          </Card>
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+          >
+            <Card className="museum-frame p-8 bg-card/95 backdrop-blur-sm">
+              <h3 className="text-2xl font-playfair font-bold mb-6">Send a Message</h3>
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div>
+                  <label htmlFor="name" className="block text-sm font-medium mb-2">
+                    Name
+                  </label>
+                  <Input
+                    id="name"
+                    placeholder="Your name"
+                    className="bg-background/50"
+                    required
+                  />
+                </div>
+                <div>
+                  <label htmlFor="email" className="block text-sm font-medium mb-2">
+                    Email
+                  </label>
+                  <Input
+                    id="email"
+                    type="email"
+                    placeholder="your.email@example.com"
+                    className="bg-background/50"
+                    required
+                  />
+                </div>
+                <div>
+                  <label htmlFor="message" className="block text-sm font-medium mb-2">
+                    Message
+                  </label>
+                  <Textarea
+                    id="message"
+                    placeholder="Your message..."
+                    rows={6}
+                    className="bg-background/50"
+                    required
+                  />
+                </div>
+                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                  <Button
+                    type="submit"
+                    className="w-full bg-accent hover:bg-accent/90 text-accent-foreground"
+                    size="lg"
+                  >
+                    <Mail className="w-4 h-4 mr-2" />
+                    Send Message
+                  </Button>
+                </motion.div>
+              </form>
+            </Card>
+          </motion.div>
 
           {/* Social Links & Info */}
-          <div className="space-y-8 animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
+          <motion.div 
+            initial={{ opacity: 0, x: 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="space-y-8"
+          >
             {/* Direct Contact */}
             <Card className="museum-frame p-8 bg-card/95 backdrop-blur-sm">
               <h3 className="text-2xl font-playfair font-bold mb-6">Direct Contact</h3>
@@ -166,7 +189,7 @@ const ContactChamber = () => {
                 </footer>
               </blockquote>
             </Card>
-          </div>
+          </motion.div>
         </div>
 
         {/* Footer Plaque */}

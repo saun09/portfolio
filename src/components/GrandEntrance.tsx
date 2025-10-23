@@ -2,6 +2,8 @@ import { ArrowDown, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import museumEntrance from "@/assets/museum-entrance.jpg";
 import aiArt from "@/assets/ai-art.jpg";
+import { motion } from "framer-motion";
+import { fadeInUp, scaleIn } from "@/lib/animations";
 
 const GrandEntrance = () => {
   const scrollToSkills = () => {
@@ -19,54 +21,115 @@ const GrandEntrance = () => {
       }}
     >
       {/* Overlay */}
-      <div className="absolute inset-0 bg-background/60 backdrop-blur-sm" />
+      <motion.div 
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1.5 }}
+        className="absolute inset-0 bg-background/60 backdrop-blur-sm" 
+      />
       
       {/* Skylight Effect */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-1/2 bg-gradient-to-b from-accent/20 via-accent/10 to-transparent animate-glow" />
+      <motion.div 
+        animate={{ opacity: [0.5, 1, 0.5] }}
+        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-1/2 bg-gradient-to-b from-accent/20 via-accent/10 to-transparent" 
+      />
 
       {/* Content */}
       <div className="relative z-10 text-center px-6 max-w-5xl mx-auto">
         {/* Floating Preview Image */}
-        <div className="mb-12 flex justify-center">
-          <div className="museum-frame p-4 bg-card rounded-lg animate-float">
+        <motion.div 
+          variants={scaleIn}
+          initial="hidden"
+          animate="visible"
+          className="mb-12 flex justify-center"
+        >
+          <motion.div 
+            animate={{ 
+              y: [0, -20, 0] 
+            }}
+            transition={{
+              duration: 6,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+            whileHover={{ scale: 1.1, rotateY: 10 }}
+            className="museum-frame p-4 bg-card rounded-lg cursor-pointer"
+            style={{ transformStyle: "preserve-3d" }}
+          >
             <img
               src={aiArt}
               alt="AI Art Preview"
               className="w-64 h-64 object-cover rounded"
             />
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
         {/* Title */}
-        <h1 className="text-7xl md:text-8xl lg:text-9xl font-playfair font-bold mb-6 text-gradient-gold animate-fade-in-up">
+        <motion.h1 
+          variants={fadeInUp}
+          initial="hidden"
+          animate="visible"
+          className="text-7xl md:text-8xl lg:text-9xl font-playfair font-bold mb-6 text-gradient-gold"
+        >
           Saundarya Subramaniam
-        </h1>
+        </motion.h1>
 
         {/* Subtitle */}
-        <div className="flex items-center justify-center gap-3 mb-8 animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
-          <Sparkles className="text-accent w-6 h-6" />
+        <motion.div 
+          variants={fadeInUp}
+          initial="hidden"
+          animate="visible"
+          transition={{ delay: 0.2 }}
+          className="flex items-center justify-center gap-3 mb-8"
+        >
+          <motion.div animate={{ rotate: 360 }} transition={{ duration: 20, repeat: Infinity, ease: "linear" }}>
+            <Sparkles className="text-accent w-6 h-6" />
+          </motion.div>
           <p className="text-xl md:text-2xl text-muted-foreground">
             AI/ML Engineer • Full-Stack Developer • Researcher
           </p>
-          <Sparkles className="text-accent w-6 h-6" />
-        </div>
+          <motion.div animate={{ rotate: -360 }} transition={{ duration: 20, repeat: Infinity, ease: "linear" }}>
+            <Sparkles className="text-accent w-6 h-6" />
+          </motion.div>
+        </motion.div>
 
         {/* Description */}
-        <p className="text-lg text-muted-foreground mb-12 max-w-2xl mx-auto animate-fade-in-up" style={{ animationDelay: "0.4s" }}>
+        <motion.p 
+          variants={fadeInUp}
+          initial="hidden"
+          animate="visible"
+          transition={{ delay: 0.4 }}
+          className="text-lg text-muted-foreground mb-12 max-w-2xl mx-auto"
+        >
           Welcome to my digital gallery, where technology meets artistry. Each project, research paper, 
           and achievement is curated like a masterpiece in this AI-driven museum experience.
-        </p>
+        </motion.p>
 
         {/* CTA Button */}
-        <Button
-          onClick={scrollToSkills}
-          size="lg"
-          className="group bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-8 py-6 text-lg animate-fade-in-up"
-          style={{ animationDelay: "0.6s" }}
+        <motion.div
+          variants={fadeInUp}
+          initial="hidden"
+          animate="visible"
+          transition={{ delay: 0.6 }}
         >
-          Enter the Gallery
-          <ArrowDown className="ml-2 group-hover:translate-y-1 transition-transform" />
-        </Button>
+          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+            <Button
+              onClick={scrollToSkills}
+              size="lg"
+              className="group bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-8 py-6 text-lg"
+            >
+              Enter the Gallery
+              <motion.div 
+                animate={{ y: [0, 5, 0] }}
+                transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                className="ml-2 inline-block"
+              >
+                <ArrowDown />
+              </motion.div>
+            </Button>
+          </motion.div>
+        </motion.div>
       </div>
 
       {/* Bottom Fade */}
